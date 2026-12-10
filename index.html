@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Меню кофейни МАНГО: новинки, чёрный и молочный кофе, раф, холодный кофе, лимонады, коктейли и смузи." />
+  <meta name="theme-color" content="#FF6B00" />
+  <meta property="og:title" content="МАНГО — Меню кофейни" />
+  <meta property="og:description" content="Новинки, кофе, раф, холодные напитки, лимонады и смузи." />
+  <meta property="og:type" content="website" />
+  <title>МАНГО — Меню</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF5E00'/%3E%3Cstop offset='100%25' stop-color='%23FFB300'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='34'%3E%D0%9C%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF8F0;
+      --card-white: #FFFFFF;
+      --mango-bright: #FF6B00;
+      --mango-warm: #FF941A;
+      --mango-gold: #FFB800;
+      --mango-soft: #FFEAD5;
+      --mango-border: #FFD3A8;
+      --text-dark: #2B1404;
+      --text-muted: #7C4D2B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      background-image:
+        radial-gradient(circle at 10% 5%, rgba(255, 184, 0, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 90% 25%, rgba(255, 107, 0, 0.12) 0%, transparent 45%);
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Шапка */
+    .header {
+      background: linear-gradient(135deg, #FF5E00 0%, #FF8C1A 55%, #FFB300 100%);
+      color: #FFFFFF;
+      padding: 28px 20px 34px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 12px 28px rgba(255, 107, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      top: -60px;
+      right: -40px;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      bottom: -45px;
+      left: -30px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1.1;
+      text-shadow: 0 2px 10px rgba(168, 56, 0, 0.22);
+    }
+
+    /* Плавающая панель вкладок */
+    .tabs-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 248, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 148, 26, 0.16);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 16px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--mango-border);
+      background: var(--card-white);
+      color: var(--text-dark);
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(255, 107, 0, 0.06);
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--mango-bright), var(--mango-warm));
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(255, 107, 0, 0.30);
+      transform: translateY(-1px);
+    }
+
+    /* Контент меню */
+    .menu-content {
+      padding: 16px;
+    }
+
+    .category-section {
+      margin-bottom: 24px;
+    }
+
+    .category-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--mango-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+      padding-left: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--mango-border), transparent);
+      border-radius: 2px;
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-card {
+      background: var(--card-white);
+      border: 1px solid rgba(255, 148, 26, 0.22);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(255, 120, 10, 0.06);
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    .fav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      background: #FFF0E0;
+      color: #E65100;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #FFD1A6;
+    }
+
+    .item-price {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #FFF1E0 0%, #FFE2C2 100%);
+      color: #D94E00;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--mango-border);
+      white-space: nowrap;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px 16px 8px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand-badge">Кофейня</div>
+      <h1>МАНГО</h1>
+    </header>
+
+    <div class="tabs-wrapper">
+      <div class="tabs" id="tabs"></div>
+    </div>
+
+    <main class="menu-content" id="menu-content"></main>
+
+    <footer class="footer">
+      МАНГО • Кофейня
+    </footer>
+  </div>
+
+  <script>
+    const MENU_DATA = [
+      {
+        id: 'new',
+        title: 'Новинки',
+        items: [
+          { name: 'Яблоко-фейхоа', price: '300 ₽', favorite: true },
+          { name: 'Глинтвейн виноградный', price: '350 ₽', favorite: false },
+          { name: 'Раф малиновый', price: '350 ₽', favorite: true },
+          { name: 'Чай манго-маракуйя', price: '320 ₽', favorite: true },
+          { name: 'Чай малина-имбирь', price: '320 ₽', favorite: false },
+          { name: 'Вишнёвый какао', price: '320 ₽', favorite: false }
+        ]
+      },
+      {
+        id: 'black',
+        title: 'Чёрный кофе',
+        items: [
+          { name: 'Эспрессо', price: '200 ₽', favorite: false },
+          { name: 'Американо', price: '200 ₽', favorite: false },
+          { name: 'Фильтр', price: '200 / 250 ₽', favorite: false },
+          { name: 'Воронка V60', price: '300 ₽', favorite: false }
+        ]
+      },
+      {
+        id: 'milk',
+        title: 'Молочный кофе',
+        items: [
+          { name: 'Латте', price: '250 ₽', favorite: false },
+          { name: 'Капучино', price: '250 / 300 ₽', favorite: true },
+          { name: 'Флэт Уайт', price: '280 ₽', favorite: false }
+        ]
+      },
+      {
+        id: 'raf',
+        title: 'Раф',
+        items: [
+          { name: 'Раф классический', price: '350 ₽', favorite: false },
+          { name: 'Раф солёная карамель', price: '350 ₽', favorite: true },
+          { name: 'Раф с урбечом', price: '350 ₽', favorite: true }
+        ]
+      },
+      {
+        id: 'cold',
+        title: 'Холодный кофе',
+        items: [
+          { name: 'Айс латте', price: '300 ₽', favorite: false },
+          { name: 'Эспрессо тоник', price: '280 ₽', favorite: false },
+          { name: 'Айс кофе', price: '350 ₽', favorite: false },
+          { name: 'Айс кофе с урбечом', price: '350 ₽', favorite: false },
+          { name: 'Бамбл', price: '350 ₽', favorite: true }
+        ]
+      },
+      {
+        id: 'lemonades',
+        title: 'Лимонады',
+        items: [
+          { name: 'Ягодный', price: '300 ₽', favorite: false },
+          { name: 'Классический мохито', price: '300 ₽', favorite: false },
+          { name: 'Маракуйя', price: '300 ₽', favorite: false },
+          { name: 'Щавельный', price: '300 ₽', favorite: true },
+          { name: 'Гранатовый', price: '380 ₽', favorite: false }
+        ]
+      },
+      {
+        id: 'cocktails',
+        title: 'Коктейли и смузи',
+        items: [
+          { name: 'Классический молочный', price: '300 ₽', favorite: false },
+          { name: 'Молочно-банановый', price: '300 ₽', favorite: false },
+          { name: 'Финиковый', price: '350 ₽', favorite: false },
+          { name: 'Клубничный смузи', price: '350 ₽', favorite: false },
+          { name: 'Черничный смузи', price: '350 ₽', favorite: false },
+          { name: 'Протеиновый', price: '400 ₽', favorite: false }
+        ]
+      },
+      {
+        id: 'noncoffee',
+        title: 'Не кофе',
+        items: [
+          { name: 'Какао', price: '250 ₽', favorite: false },
+          { name: 'Матча латте', price: '350 ₽', favorite: false },
+          { name: 'Матча бамбл', price: '500 ₽', favorite: false }
+        ]
+      }
+    ];
+
+    let activeTab = 'all';
+
+    const tabsContainer = document.getElementById('tabs');
+    const contentContainer = document.getElementById('menu-content');
+
+    function renderTabs() {
+      const allTabs = [
+        { id: 'all', title: 'Всё меню' },
+        { id: 'favorites', title: '🧡 Любимое' },
+        ...MENU_DATA.map(cat => ({ id: cat.id, title: cat.title }))
+      ];
+
+      tabsContainer.innerHTML = allTabs.map(tab => `
+        <button
+          class="tab-btn ${activeTab === tab.id ? 'active' : ''}"
+          onclick="selectTab('${tab.id}')"
+        >
+          ${tab.title}
+        </button>
+      `).join('');
+    }
+
+    function renderMenu() {
+      let sectionsToRender = [];
+
+      if (activeTab === 'all') {
+        sectionsToRender = MENU_DATA;
+      } else if (activeTab === 'favorites') {
+        const favItems = MENU_DATA.flatMap(cat => cat.items.filter(item => item.favorite));
+        sectionsToRender = [{ title: '🧡 Любимое', items: favItems }];
+      } else {
+        sectionsToRender = MENU_DATA.filter(cat => cat.id === activeTab);
+      }
+
+      contentContainer.innerHTML = sectionsToRender.map(section => `
+        <section class="category-section">
+          <h2 class="category-title">${section.title}</h2>
+          <div class="items-list">
+            ${section.items.map(item => `
+              <div class="menu-card">
+                <div class="item-info">
+                  <div class="item-name">${item.name}</div>
+                  ${item.favorite ? '<span class="fav-badge">🧡 Любимое</span>' : ''}
+                </div>
+                <div class="item-price">${item.price}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    function selectTab(id) {
+      activeTab = id;
+      renderTabs();
+      renderMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
